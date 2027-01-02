@@ -1,6 +1,25 @@
 # aftabsheikh92.github.io
 
-Aftab Sheikh | Portfolio and CV
+[Portfolio](https://aftabsheikh92.github.io/) · [Resume](https://aftabsheikh92.github.io/resume/) · [Admin preview](https://aftabsheikh92.github.io/admin/)
+
+The site runs directly on GitHub Pages. To test locally, run `python3 -m http.server 8765 --bind 127.0.0.1` from this directory and open [localhost](http://127.0.0.1:8765/).
+
+## Updates
+
+Edit the homepage introduction, status and project descriptions in `portfolio.json`. The project list, education and training are in `data.js`. Keep the resume page, PDF and assistant answers in sync when facts change. The profile links to the resume page. A second copy of the PDF keeps earlier bookmarks working.
+
+## Assistant
+
+The assistant ranks example questions locally and uses curated answers from `answers.js`. Speech recognition and playback depend on browser support. The browser may use a speech service when a visitor chooses the microphone.
+
+## Admin preview
+
+Use the five-digit preview PIN shown on the keypad. Scan the QR with Aftab Authenticator on Android, unlock the phone, then enter the six-digit code before the 60-second timer expires. Alternatively, expand **Simulate Companion App** to test approval, rejection and expiry. The one-tap tab simulates a matching code.
+
+This is a public demonstration. The PIN, QR, simulator, and browser session do not prove ownership. No private data, push service, Firestore inbox or write credentials are connected. The Projects editor saves a draft in this tab. To publish, review the exported JSON in GitHub's editor and commit with repository write access. Sign out to clear the draft.
+
+Fonts, icons and the QR encoder are served locally. See [third-party notices](assets/THIRD-PARTY.txt).
+
 
 <!-- GITDIAGRAM:START -->
 ## 🏗️ Architecture
@@ -26,7 +45,7 @@ end
 node_visitor(("Visitor"))
 node_sanu_project{{"SANU project"}}
 node_leetcode_repository{{"LeetCode repository"}}
-node_cv_pdf["CV PDF"]
+node_cv_pdf["Resume PDF"]
 node_linkedin_profile{{"LinkedIn profile"}}
 
 node_visitor -->|"opens portfolio"| node_portfolio_landing
@@ -40,7 +59,7 @@ node_theme_control -->|"saves preference"| node_theme_preference
 node_guide_panel -->|"matches question"| node_guide_knowledge
 node_guide_knowledge -->|"links to SANU"| node_sanu_project
 node_guide_knowledge -->|"links to solutions"| node_leetcode_repository
-node_guide_knowledge -->|"opens CV"| node_cv_pdf
+node_guide_knowledge -->|"opens resume"| node_cv_pdf
 node_guide_knowledge -->|"links to profile"| node_linkedin_profile
 node_guide_knowledge -->|"links to education"| node_education_and_skills
 

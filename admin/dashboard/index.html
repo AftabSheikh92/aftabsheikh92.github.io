@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080a19" />
+    <link rel="icon" href="/assets/as.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="preload"
+      href="/assets/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="robots" content="noindex" />
+    <title>Admin Dashboard — Aftab Sheikh</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script type="module" src="/sky.js"></script>
+    <script type="module" src="/admin/dashboard/dashboard.js"></script>
+  </head>
+  <body class="dashboard">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header class="bar">
+      <div class="bar-inner">
+        <div class="row">
+          <img src="/assets/as.svg" width="31" height="31" alt="Aftab Sheikh" />
+          <b>Aftab</b> <span class="tag">Admin</span>
+        </div>
+        <div class="tools">
+          <span class="pill" id="identity"></span
+          ><a href="/#home" class="btn compact"
+            >Live Site
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#ExternalLink"></use></svg></a
+          ><button class="btn compact" id="logout">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#LogOut"></use>
+            </svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+    <main hidden id="board">
+      <aside class="card sidebar">
+        <nav aria-label="Dashboard">
+          <a href="#overview"
+            ><svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#LayoutDashboard"></use>
+            </svg>
+            Overview</a
+          ><a href="#projects"
+            ><svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#FolderGit2"></use>
+            </svg>
+            Projects</a
+          ><a href="#skills"
+            ><svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#GraduationCap"></use>
+            </svg>
+            Skills &amp; Journey</a
+          ><a href="#messages"
+            ><svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#Mail"></use>
+            </svg>
+            Messages</a
+          ><a href="#security"
+            ><svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#ShieldCheck"></use>
+            </svg>
+            Security &amp; FCM</a
+          >
+        </nav>
+        <div>
+          <div class="row inset">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#Database"></use>
+            </svg>
+            <span
+              ><b>Firestore Pending</b><br />Preview mode. Drafts stay in this
+              tab.</span
+            >
+          </div>
+        </div>
+      </aside>
+      <div class="pages">
+        <section id="overview">
+          <div class="card between welcome">
+            <div>
+              <p class="label">Admin Control Center</p>
+              <h1>Welcome back, <em>Aftab</em></h1>
+              <p id="summary"></p>
+            </div>
+            <a class="btn primary" href="#security"
+              ><svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#ShieldCheck"></use>
+              </svg>
+              Firebase &amp; FCM Schema</a
+            >
+          </div>
+          <div class="stats" id="stats"></div>
+          <div class="overview-grid">
+            <div class="card">
+              <div class="between">
+                <h2>Recent Auth Activity</h2>
+                <button id="details" class="accent">View details</button>
+              </div>
+              <p>Approvals, rejections and expiries</p>
+              <div id="events"></div>
+            </div>
+            <div class="card">
+              <h2>Firebase Integration Steps</h2>
+              <p>Companion app preview</p>
+              <ul class="checks">
+                <li>
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Check"></use>
+                  </svg>
+                  QR and one-tap login UI
+                </li>
+                <li>
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Check"></use>
+                  </svg>
+                  Admin dashboard
+                </li>
+                <li>
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Check"></use>
+                  </svg>
+                  Android pairing code
+                </li>
+                <li>
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Clock"></use>
+                  </svg>
+                  Firestore challenge listener
+                </li>
+                <li>
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Clock"></use>
+                  </svg>
+                  Cloud Function FCM push
+                </li>
+                <li>
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Clock"></use>
+                  </svg>
+                  Live identity verification
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section hidden id="projects">
+          <div class="card between">
+            <div>
+              <h2>Portfolio Projects</h2>
+              <p>Preview edits and export a draft for GitHub.</p>
+            </div>
+            <div id="filters"></div>
+          </div>
+          <div class="grid three" id="cards"></div>
+          <details class="card" id="editor">
+            <summary>
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#PencilLine"></use>
+              </svg>
+              Edit portfolio draft
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#ChevronDown"></use>
+              </svg>
+            </summary>
+            <form id="draft-form">
+              <p>
+                Your preview is local to this tab. To publish, copy the JSON
+                into the GitHub editor, review it and commit as the repository
+                owner.
+              </p>
+              <div id="fields"></div>
+              <div class="actions">
+                <button class="btn primary" type="submit">
+                  Preview draft
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#ExternalLink"></use>
+                  </svg></button
+                ><button class="btn compact" type="button" id="export">
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Copy"></use>
+                  </svg>
+                  Copy JSON</button
+                ><a
+                  class="btn compact"
+                  href="https://github.com/AftabSheikh92/aftabsheikh92.github.io/edit/main/portfolio.json"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub editor
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#ArrowUpRight"></use></svg></a
+                ><button type="button" class="btn compact" id="discard">
+                  Reset draft
+                </button>
+              </div>
+              <p id="draft-status" role="status"></p>
+            </form>
+          </details>
+        </section>
+        <section hidden id="skills">
+          <div class="grid three" id="levels"></div>
+          <div class="duo">
+            <div class="card">
+              <h2>Learning Milestones</h2>
+              <div id="milestones"></div>
+            </div>
+            <div class="card">
+              <h2>Education Timeline</h2>
+              <div id="schools"></div>
+            </div>
+          </div>
+        </section>
+        <section hidden id="messages">
+          <div class="card inbox">
+            <span class="badge"
+              ><svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#Mail"></use></svg
+            ></span>
+            <h2>Contact Inbox</h2>
+            <p>
+              Visitors contact Aftab by email or LinkedIn. The Firestore
+              <code>contactMessages</code> inbox isn’t connected in this
+              preview.
+            </p>
+            <a class="accent" href="/#contact"
+              >View contact links
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#ArrowUpRight"></use></svg
+            ></a>
+          </div>
+        </section>
+        <section hidden id="security">
+          <div class="card">
+            <div class="between">
+              <div>
+                <h2>Active Admin Session</h2>
+                <p>Local preview · No Firebase credentials</p>
+              </div>
+              <button id="revoke" class="btn bad compact">
+                <svg aria-hidden="true" class="icon">
+                  <use href="/assets/icons.svg#LogOut"></use>
+                </svg>
+                Revoke Session
+              </button>
+            </div>
+            <div id="session" class="stats"></div>
+          </div>
+          <div class="duo">
+            <div class="card">
+              <div class="between">
+                <h3>Firestore Challenge Schema</h3>
+                <button class="btn compact" id="copy-schema">
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Copy"></use>
+                  </svg>
+                  Copy
+                </button>
+              </div>
+              <p>Example document for this challenge</p>
+              <pre id="schema"></pre>
+            </div>
+            <div class="card">
+              <div class="between">
+                <h3>FCM One-Tap Push Payload</h3>
+                <button class="btn compact" id="copy-push">
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/assets/icons.svg#Copy"></use>
+                  </svg>
+                  Copy
+                </button>
+              </div>
+              <p>Example only · No notification sent</p>
+              <pre id="push"></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

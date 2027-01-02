@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080a19" />
+    <link rel="icon" href="/assets/as.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="preload"
+      href="/assets/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Admin Login — Aftab Sheikh</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/assets/qr.js"></script>
+    <script type="module" src="/sky.js"></script>
+    <script type="module" src="/admin/login.js"></script>
+  </head>
+  <body class="portal">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="back" href="/#home"
+          ><img
+            src="/assets/as.svg"
+            width="31"
+            height="31"
+            alt="Aftab Sheikh"
+          />
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/icons.svg#ArrowLeft"></use>
+          </svg>
+          Back to Portfolio</a
+        ><span class="pill"
+          ><i></i> <span>Firestore Pending · </span>Preview Mode</span
+        >
+      </div>
+    </header>
+    <main class="login" id="login" hidden>
+      <section class="card login-card">
+        <span class="badge glow"
+          ><svg aria-hidden="true" class="icon">
+            <use href="/assets/icons.svg#ShieldCheck"></use></svg
+        ></span>
+        <p class="label">Passwordless security</p>
+        <h1>Admin <em>Portal</em></h1>
+        <p class="intro">
+          Try the companion approval flow. This preview runs in your browser and
+          uses no real credentials.
+        </p>
+        <div class="switch">
+          <button id="qr" aria-pressed="true">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#QrCode"></use>
+            </svg>
+            QR Login</button
+          ><button id="tap" aria-pressed="false">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#BellRing"></use>
+            </svg>
+            One-Tap Login
+          </button>
+        </div>
+        <div id="qr-section">
+          <div class="qr-shell">
+            <div class="frame">
+              <i></i><i></i><i></i><i></i
+              ><canvas
+                id="code"
+                aria-label="Scan to open the companion preview"
+              ></canvas>
+              <div class="scan-line"></div>
+            </div>
+          </div>
+        </div>
+        <div id="tap-section" hidden>
+          <div class="bell">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#BellRing"></use>
+            </svg>
+          </div>
+          <h2 id="tap-title">One-Tap Approval</h2>
+          <p id="explain">
+            Start a preview request to get a 4-digit match code. Use the
+            companion simulator below to approve or reject it.
+          </p>
+          <button class="btn primary" id="request">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#BellRing"></use>
+            </svg>
+            Send One-Tap Login Request
+          </button>
+          <strong id="match" hidden></strong>
+          <small
+            ><svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#KeyRound"></use>
+            </svg>
+            Preview only · No push notification is sent</small
+          >
+        </div>
+        <div id="timer">
+          <div class="between">
+            <span
+              ><svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#Clock"></use>
+              </svg>
+              Expires in</span
+            ><output id="time">60s</output>
+          </div>
+          <div class="track"><div id="progress"></div></div>
+        </div>
+        <div id="steps">
+          <div>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#Smartphone"></use>
+            </svg>
+            1. Open App
+          </div>
+          <div>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#QrCode"></use>
+            </svg>
+            2. Scan QR
+          </div>
+          <div>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#Check"></use>
+            </svg>
+            3. Enter Code
+          </div>
+        </div>
+        <div class="payload" id="payload">
+          <code>ID: <span id="challenge"></span></code
+          ><button id="copy">
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#Copy"></use>
+            </svg>
+            Payload</button
+          ><button
+            id="refresh"
+            aria-label="Refresh request"
+            title="Refresh request"
+          >
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#RefreshCw"></use>
+            </svg>
+          </button>
+        </div>
+        <details id="phone">
+          <summary>Enter 6-digit code from phone</summary>
+          <form id="verification">
+            <label for="phone-code">Aftab Authenticator · Android</label>
+            <div class="row">
+              <input
+                id="phone-code"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                required
+                autocomplete="off"
+              /><button class="btn primary">Verify</button>
+            </div>
+          </form>
+        </details>
+        <div id="outcome" role="status"></div>
+        <button class="btn primary" id="retry" hidden>
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/icons.svg#RefreshCw"></use>
+          </svg>
+          Try again
+        </button>
+      </section>
+      <details class="sim" id="sim">
+        <summary>
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/icons.svg#Smartphone"></use>
+          </svg>
+          Simulate Companion App (Preview)
+          <svg aria-hidden="true" class="icon">
+            <use href="/assets/icons.svg#ChevronDown"></use>
+          </svg>
+        </summary>
+        <div>
+          <p>
+            <svg aria-hidden="true" class="icon">
+              <use href="/assets/icons.svg#ShieldAlert"></use>
+            </svg>
+            Test approval, rejection and expiry locally. No Firebase account is
+            connected.
+          </p>
+          <label for="demo-email">Companion account · preview only</label>
+          <input
+            id="demo-email"
+            value="aftabsheikhraj92@gmail.com"
+            readonly
+            type="email"
+            autocomplete="off"
+          />
+          <div id="sim-match" hidden></div>
+          <div class="row">
+            <button id="approve" class="good">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#Check"></use>
+              </svg>
+              Approve</button
+            ><button id="reject" class="bad">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#CircleX"></use>
+              </svg>
+              Reject</button
+            ><button id="expire" class="warn">
+              <svg aria-hidden="true" class="icon">
+                <use href="/assets/icons.svg#Clock"></use>
+              </svg>
+              Expire
+            </button>
+          </div>
+          <p id="sim-message" role="status"></p>
+        </div>
+      </details>
+      <small>Local dashboard preview · GitHub controls publishing</small>
+    </main>
+    <main id="companion" class="login" hidden>
+      <section class="card login-card">
+        <span class="badge glow"
+          ><svg aria-hidden="true" class="icon">
+            <use href="/assets/icons.svg#Smartphone"></use></svg
+        ></span>
+        <h1>Companion <em>Preview</em></h1>
+        <p id="scan-info" class="intro"></p>
+        <a href="/#home" class="btn">Back to portfolio</a>
+      </section>
+    </main>
+    <dialog id="pin" aria-labelledby="pin-heading">
+      <span class="badge">🔒</span>
+      <h2 id="pin-heading">Admin Access</h2>
+      <p>
+        Enter the 5-digit preview PIN to try the admin portal. Use only the code
+        shown here.
+      </p>
+      <strong id="demo-pin"></strong>
+      <div class="digits" aria-label="Preview PIN" role="group">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p id="pin-error" role="status"></p>
+      <div id="pad"></div>
+    </dialog>
+  </body>
+</html>

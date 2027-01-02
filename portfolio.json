@@ -1,0 +1,8 @@
+{
+  "intro": "I build web apps for voice notes, search and connected devices. I’m studying Computer Science and Engineering at Parul University, with a focus on AI and machine learning.",
+  "status": "Currently building SANU",
+  "sanu": "I built a browser companion that turns speech or typed notes into reminders. It saves entries on the device and connects to compatible hardware over Bluetooth.",
+  "adhunt": "Compare Google India product listings with active Facebook and Instagram ads in one search.",
+  "wifi": "Check live download and upload speeds in the macOS menu bar without opening a separate app.",
+  "leetcode": "I organize accepted C++ solutions by difficulty and problem number. A Python script imports submissions and updates the index."
+}
