@@ -9,7 +9,7 @@
   box-shadow: var(--shine);
   width: 46px;
   height: 46px;
-  border: 1px solid #b9bfff70;
+  border: 1px solid #ffffffa3;
   font-size: 19px;
   border-radius: 50%;
   z-index: 10;
@@ -39,11 +39,12 @@
   border: 1px solid transparent;
   border-radius: 25px;
   background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    linear-gradient(152deg, #379ffd, #7765ff, #50378d, #8055ff) border-box;
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(152deg, #f45694, var(--line) 32%, var(--line) 76%, #ff80ab)
+      border-box;
   box-shadow:
-    0 10px 50px #03061839,
-    0 0 22px #6756ff19;
+    0 10px 50px #a5244f18,
+    0 0 22px #ff498012;
   overflow: hidden;
   animation: appear 0.26s ease;
   font-size: 12.5px;
@@ -52,7 +53,7 @@
   width: min(540px, 100% - 28px);
   height: min(690px, 100dvh - 100px);
   bottom: 20px;
-  box-shadow: 0 15px 85px #05081a99;
+  box-shadow: 0 15px 85px #67153835;
 }
 #assistant header {
   display: flex;
@@ -63,6 +64,11 @@
   background: linear-gradient(126deg, var(--chip), transparent);
   border-bottom: 1px solid var(--fine);
   flex-shrink: 0;
+}
+#assistant h2,
+#empty em {
+  color: var(--accent);
+  background: none;
 }
 #assistant h2 {
   font-size: 12px;
@@ -75,8 +81,8 @@
   position: relative;
   border: 0;
   font-size: 13px;
-  box-shadow: 0 0 21px #6646fe41;
-  background: linear-gradient(120deg, #8654ff39, #4b92ff33);
+  box-shadow: 0 0 21px #fb4b9231;
+  background: linear-gradient(120deg, #ff358535, #ff78ad26);
 }
 #assistant .dot {
   top: auto;
@@ -102,6 +108,7 @@
   background-color: var(--chip);
 }
 #scroll-chat {
+  background: linear-gradient(180deg, var(--deep), transparent 45%);
   flex: 1;
   min-height: 0;
   display: flex;
@@ -245,11 +252,11 @@
   background: var(--surface);
 }
 .compose:focus-within {
-  border-color: #8652fc;
-  box-shadow: 0 0 0 2px #805aff46;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--halo);
 }
 .compose button {
-  background: #587bfe15;
+  background: var(--chip);
   color: var(--soft);
   width: 27px;
   height: 27px;
@@ -258,17 +265,17 @@
   place-items: center;
   border-radius: 50%;
 }
-#send:not(:disabled) {
+#assistant #send:not(:disabled) {
   color: white;
   background: var(--mix);
 }
 #mic.listening {
   background: #fa36614a;
-  color: #ff91ad;
+  color: var(--accent);
 }
 #notice {
   font-size: 11px;
-  color: var(--blue);
+  color: var(--detail);
 }
 #notice:not(:empty) {
   margin-top: 6px;

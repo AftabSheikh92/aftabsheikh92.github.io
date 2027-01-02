@@ -1,13 +1,13 @@
 body.portal:before {
   background:
-    radial-gradient(ellipse 48% 48% at 50% 9%, #794bf542, transparent),
-    radial-gradient(ellipse 44% 32% at 85% 82%, #4288fc30, transparent),
-    radial-gradient(ellipse 40% 32% at 12% 73%, #6636f51a, transparent);
+    radial-gradient(ellipse 48% 48% at 50% 9%, var(--halo), transparent),
+    radial-gradient(ellipse 44% 32% at 85% 82%, #ff77ae25, transparent),
+    radial-gradient(ellipse 40% 32% at 12% 73%, #ed15651a, transparent);
 }
 body.dashboard:before {
   background:
-    radial-gradient(ellipse 53% 28% at 85% 9%, #794bf537, transparent),
-    radial-gradient(ellipse 45% 30% at 8% 86%, #4288fc25, transparent);
+    radial-gradient(ellipse 53% 28% at 85% 9%, var(--halo), transparent),
+    radial-gradient(ellipse 45% 30% at 8% 86%, #ff87b225, transparent);
 }
 body.dashboard:after {
   display: none;
@@ -28,7 +28,7 @@ body.dashboard:after {
 .pill,
 .tag {
   border: 1px solid var(--line);
-  background: #11143475;
+  background: var(--deep);
   border-radius: 22px;
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@ body.dashboard:after {
 }
 .pill .icon,
 .tag {
-  color: var(--violet);
+  color: var(--accent);
 }
 .login {
   max-width: 468px;
@@ -55,21 +55,22 @@ body.dashboard:after {
 .login-card {
   padding: 27px;
   background:
-    radial-gradient(ellipse at 15% 47%, #19295499, transparent 70%),
-    radial-gradient(ellipse at 48% 92%, #3f287a44, transparent 69%), #121331;
+    radial-gradient(ellipse at 15% 47%, #ff76a60d, transparent 70%),
+    radial-gradient(ellipse at 48% 92%, #ff509715, transparent 69%),
+    var(--surface);
   box-shadow:
-    0 0 75px #6045ff2b,
-    -24px 0 65px #4389ff10;
+    0 0 75px #e6377821,
+    -24px 0 65px #f13b7b10;
 }
 .glow {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #7244ff38, #3178fd30);
+  background: linear-gradient(135deg, #f6368433, #ff88b52e);
   box-shadow: var(--shine);
   border: 0;
   border-radius: 23px;
   font-size: 20px;
-  color: #8759ff;
+  color: var(--accent);
   margin-bottom: 14px;
 }
 .login h1 {
@@ -119,9 +120,9 @@ body.dashboard:after {
 }
 .qr-shell {
   position: relative;
-  background: #080b1ec7;
+  background: var(--chip);
   border-radius: 26px;
-  border: 1px solid #423076;
+  border: 1px solid var(--line);
   width: 226px;
   max-width: 100%;
   padding: 7px;
@@ -137,7 +138,7 @@ body.dashboard:after {
   left: 0;
   width: 17px;
   height: 17px;
-  border: 2px solid #8755ff;
+  border: 2px solid #d31c65;
   border-width: 2px 0 0 2px;
   border-radius: 12px 0 0 0;
 }
@@ -145,7 +146,7 @@ body.dashboard:after {
   left: auto;
   right: 0;
   transform: rotate(90deg);
-  border-color: #428fff;
+  border-color: #fb6ca2;
 }
 .frame i:nth-child(3) {
   top: auto;
@@ -158,7 +159,7 @@ body.dashboard:after {
   top: auto;
   bottom: 0;
   transform: rotate(270deg);
-  border-color: #428fff;
+  border-color: #fb6ca2;
 }
 #code {
   display: block;
@@ -174,8 +175,8 @@ body.dashboard:after {
   height: 2px;
   left: 8%;
   right: 8%;
-  background: #a778ff63;
-  box-shadow: 0 0 10px 2px #8966ff66;
+  background: #ff619743;
+  box-shadow: 0 0 10px 2px #fc5b9b77;
   animation: scan 3s ease-in-out infinite alternate;
 }
 @keyframes scan {
@@ -196,13 +197,13 @@ body.dashboard:after {
 #timer .icon,
 .sim summary .icon:first-child,
 #session .icon {
-  color: var(--blue);
+  color: var(--detail);
 }
 .track {
   height: 5px;
   border-radius: 12px;
   overflow: hidden;
-  background: #131b3a;
+  background: var(--fine);
   margin-top: 5px;
 }
 .track div {
@@ -218,7 +219,7 @@ body.dashboard:after {
 }
 #steps > div,
 .payload {
-  background: #0a0d2588;
+  background: var(--deep);
   border: 1px solid var(--fine);
   color: var(--soft);
   font-size: 11px;
@@ -232,7 +233,7 @@ body.dashboard:after {
   padding: 6px;
   display: block;
   background: var(--chip);
-  color: var(--violet);
+  color: var(--accent);
   margin: 0 auto 4px;
   border-radius: 50%;
 }
@@ -251,9 +252,9 @@ body.dashboard:after {
 .payload code span {
   color: var(--ink);
 }
-.login button:hover,
+.login button:not(.primary, .good, .bad, .warn, [aria-pressed="true"]):hover,
 summary:hover {
-  color: white;
+  color: var(--ink);
 }
 .sim {
   border: 1px solid var(--line);
@@ -291,7 +292,7 @@ details[open] > summary .icon:last-child {
 }
 .sim p .icon,
 .sidebar .inset .icon {
-  color: #ffcd2f;
+  color: var(--detail);
 }
 .sim .row {
   gap: 5px;
@@ -322,25 +323,25 @@ textarea {
   font-size: 12px;
 }
 .good {
-  color: #52e5b6;
-  background: #0a3738;
-  border: 1px solid #16564d;
+  color: #08614e;
+  background: #e0faf2;
+  border: 1px solid #a4e8d3;
 }
 .bad,
 .btn.bad {
-  color: #ff97ac;
-  background: #3b162e;
-  border: 1px solid #83314c;
+  color: #9f1742;
+  background: #ffe3ee;
+  border: 1px solid #ffb8cf;
 }
 .warn {
-  color: #ffcb47;
-  background: #412e18;
-  border: 1px solid #765317;
+  color: #815310;
+  background: #fff1d7;
+  border: 1px solid #efce8f;
 }
 #phone {
   margin-top: 14px;
   font-size: 11px;
-  color: var(--blue);
+  color: var(--detail);
 }
 #phone summary {
   justify-content: center;
@@ -358,7 +359,7 @@ textarea {
 #sim-message:not(:empty) {
   margin-top: 10px;
   font-size: 12px;
-  color: #ffc685;
+  color: var(--accent);
 }
 #retry {
   margin-top: 10px;
@@ -375,9 +376,9 @@ textarea {
   width: 69px;
   height: 69px;
   border-radius: 50%;
-  background: #2766dc1c;
-  color: #419cff;
-  border: 1px solid #295ca5;
+  background: var(--chip);
+  color: var(--detail);
+  border: 1px solid var(--line);
   font-size: 24px;
   margin: 0 auto 19px;
 }
@@ -398,7 +399,7 @@ textarea {
   display: block;
   font-size: 10.5px;
   margin: 17px auto 0;
-  background: #0b0c2599;
+  background: var(--deep);
   padding: 6px;
   border-radius: 24px;
   width: fit-content;
@@ -407,12 +408,12 @@ textarea {
 #match {
   font: 700 34px Space;
   letter-spacing: 0.35em;
-  color: #82a7ff;
+  color: var(--accent);
   margin-left: 0.35em;
 }
 #sim-match {
   font: 600 15px Space;
-  color: white;
+  color: var(--ink);
   margin: 10px auto;
   text-align: center;
 }
@@ -433,7 +434,7 @@ textarea {
   font-weight: 600;
   padding: 1px 9px;
   background: var(--chip);
-  border-color: #4b3083;
+  border-color: var(--line);
 }
 .dashboard .btn.compact {
   min-height: 29px;
@@ -449,7 +450,7 @@ textarea {
 }
 .dashboard .card {
   padding: 20px;
-  background: #0e112bd9;
+  background: var(--card);
   min-width: 0;
 }
 .dashboard .sidebar {
@@ -473,9 +474,9 @@ textarea {
   gap: 10px;
   white-space: nowrap;
 }
-.sidebar nav a:hover {
+.sidebar nav a:not([aria-current]):hover {
   background-color: var(--chip);
-  color: white;
+  color: var(--ink);
 }
 .sidebar > div {
   margin-top: 15px;
@@ -484,7 +485,7 @@ textarea {
 }
 .inset {
   border: 1px solid var(--fine);
-  background: #080b20b3;
+  background: var(--deep);
   padding: 13px 14px;
   border-radius: 20px;
   min-width: 0;
@@ -540,7 +541,7 @@ textarea {
 }
 .dashboard .welcome {
   background:
-    radial-gradient(80% 120% at 87% 3%, #7040dd44, transparent), var(--card);
+    radial-gradient(80% 120% at 87% 3%, var(--halo), transparent), var(--card);
   padding: 27px;
 }
 .welcome .btn {
@@ -551,7 +552,7 @@ textarea {
 }
 .dashboard .label {
   font-size: 10px !important;
-  color: var(--blue);
+  color: var(--detail);
   margin: 0 0 5px !important;
 }
 .welcome p:last-child {
@@ -587,7 +588,7 @@ textarea {
 .overview-grid .accent,
 #cards .accent {
   font-size: 10.5px;
-  color: var(--blue);
+  color: var(--detail);
 }
 #events,
 #milestones,
@@ -622,7 +623,7 @@ textarea {
   color: var(--soft);
 }
 .checks .icon {
-  background: #151b3c;
+  background: var(--chip);
   padding: 3px;
   border-radius: 50%;
   width: 18px;
@@ -632,8 +633,8 @@ textarea {
   color: var(--ink);
 }
 .checks li:nth-child(-n + 3) .icon {
-  background: #0e3734;
-  color: #4ce2a9;
+  background: #d9f6eb;
+  color: #08614e;
 }
 #filters {
   display: flex;
@@ -648,7 +649,7 @@ textarea {
   font-size: 10.5px;
 }
 #filters [aria-pressed="true"] {
-  background: #744bfa;
+  background: var(--mix);
   color: white;
 }
 #cards .project {
@@ -674,11 +675,11 @@ textarea {
 }
 #cards button:hover,
 .card-end a {
-  color: var(--violet);
+  color: var(--accent);
 }
 #cards small,
 #schools small {
-  color: var(--blue);
+  color: var(--detail);
 }
 #editor {
   font-size: 13px;
@@ -703,10 +704,10 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 8px;
-  border-bottom: 2px solid #5044ae;
+  border-bottom: 2px solid var(--line);
 }
 .skill-row .icon {
-  color: var(--blue);
+  color: var(--detail);
 }
 #milestones .track {
   margin-top: 10px;
@@ -752,7 +753,7 @@ pre {
   border-radius: 20px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: #ccd0e0;
+  color: var(--soft);
   margin: 14px 0 0;
 }
 @media (max-width: 1030px) {

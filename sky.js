@@ -20,7 +20,7 @@ function size() {
       y: Math.random() * h,
       r: 0.7 + Math.random() * 2.35,
       phase: Math.random() * 6.28,
-      color: ["#8e70ff", "#4193ff", "#c8caff", "#8358ff"][
+      color: ["#ff6ea6", "#f24484", "#ffbbcd", "#d0216a"][
         Math.floor(Math.random() * 4)
       ],
     }),
@@ -41,7 +41,7 @@ function draw(time) {
       const q = stars[j],
         d = Math.hypot(p.left - q.left, p.top - q.top);
       if (d > 142) continue;
-      ctx.strokeStyle = "rgba(130,126,234," + 0.26 * (1 - d / 142) + ")";
+      ctx.strokeStyle = "rgba(226,78,136," + 0.26 * (1 - d / 142) + ")";
       ctx.lineWidth = 0.7;
       ctx.beginPath();
       ctx.moveTo(p.left, p.top);

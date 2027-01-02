@@ -15,17 +15,16 @@ import {
 $("year").textContent = new Date().getFullYear();
 function theme(light) {
   document.documentElement.dataset.theme = light ? "light" : "dark";
+  document.querySelector('meta[name="theme-color"]').content = light
+    ? "#fff8fb"
+    : "#1c0e18";
   $("theme").innerHTML = icon(light ? "Sun" : "Moon");
   $("theme").setAttribute(
     "aria-label",
     light ? "Switch to dark theme" : "Switch to light theme",
   );
 }
-try {
-  theme(localStorage.getItem("as-theme") === "light");
-} catch {
-  theme(false);
-}
+theme(document.documentElement.dataset.theme !== "dark");
 $("theme").onclick = () => {
   theme(document.documentElement.dataset.theme !== "light");
   try {
